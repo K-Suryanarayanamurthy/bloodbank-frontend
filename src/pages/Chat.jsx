@@ -48,7 +48,7 @@ export default function Chat() {
   useEffect(() => {
     if (!myId) return
     const token = localStorage.getItem('access_token')
-    const ws = new WebSocket(`ws://127.0.0.1:8000/api/chat/ws/${token}`)
+    const ws = new WebSocket(`wss://bloodbank-backend-ep9v.onrender.com/api/chat/ws/${token}`)
     wsRef.current = ws
 
     ws.onmessage = (e) => {
